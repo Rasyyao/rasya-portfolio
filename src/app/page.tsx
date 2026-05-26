@@ -56,6 +56,7 @@ const CARD_ART = [
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Home() {
   const [activeSection, setActiveSection] = useState('home')
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [filter, setFilter] = useState('all')
   const [topics, setTopics] = useState<string[]>([])
   const [formState, setFormState] = useState({ name: '', email: '', message: '' })
@@ -108,7 +109,7 @@ export default function Home() {
   }
 
   return (
-    <div style={{ background: 'var(--bg)', color: 'var(--ink)', minHeight: '100vh', overflowX: 'hidden' }}>
+    <div style={{ background: 'var(--bg)', color: 'var(--ink)', minHeight: '100vh', overflowX: 'clip' }}>
 
       {/* ══ NAV ══════════════════════════════════════════════════════════ */}
       <nav className="topnav" aria-label="Main navigation">
@@ -120,7 +121,27 @@ export default function Home() {
           <a key={id} href={`#${id}`} className={`navlink${activeSection === id ? ' active' : ''}`}>{label}</a>
         ))}
         <a href={NAV.cta.href} className="nav-cta">{NAV.cta.label}</a>
+        <button className="nav-hamburger" onClick={() => setMobileOpen(true)} aria-label="Open menu">☰</button>
       </nav>
+
+      {/* ══ MOBILE MENU ══════════════════════════════════════════════════ */}
+      {mobileOpen && (
+        <div className="mobile-menu">
+          <div className="mobile-menu-header">
+            <a href="#home" className="brand" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 20, textDecoration: 'none', color: 'var(--ink)', letterSpacing: '0.02em' }} onClick={() => setMobileOpen(false)}>
+              {NAV.brand}
+              <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--sage)', marginLeft: 4, verticalAlign: 'middle' }} />
+            </a>
+            <button className="mobile-menu-close" onClick={() => setMobileOpen(false)} aria-label="Close menu">×</button>
+          </div>
+          <nav className="mobile-menu-links">
+            {NAV.links.map(({ id, label }) => (
+              <a key={id} href={`#${id}`} className="mobile-menu-link" onClick={() => setMobileOpen(false)}>{label}</a>
+            ))}
+          </nav>
+          <a href={NAV.cta.href} className="mobile-menu-cta" onClick={() => setMobileOpen(false)}>{NAV.cta.label}</a>
+        </div>
+      )}
 
       {/* ══ HERO ═════════════════════════════════════════════════════════ */}
       <section id="home">
@@ -140,10 +161,10 @@ export default function Home() {
               <a href={HERO.ctaPrimary.href} className="btn primary">{HERO.ctaPrimary.label}</a>
               <a href={HERO.ctaGhost.href} className="btn ghost">{HERO.ctaGhost.label}</a>
             </div>
-            <div style={{ marginTop: 48, display: 'flex', gap: 0, flexWrap: 'wrap', alignItems: 'stretch' }}>
+            <div className="hero-stats">
               {HERO.stats.map((item, i) => (
-                <div key={item.label} style={{ display: 'flex', gap: 0, alignItems: 'stretch' }}>
-                  {i > 0 && <div style={{ width: 1, background: 'var(--line)', margin: '0 32px' }} />}
+                <div key={item.label} className="hero-stat-item">
+                  {i > 0 && <div className="hero-stat-divider" />}
                   <div>
                     <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 40, lineHeight: 1 }}>{item.num}</div>
                     <div style={{ fontSize: 12, color: 'var(--ink-soft)', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: 4 }}>{item.label}</div>
@@ -154,7 +175,7 @@ export default function Home() {
           </div>
 
           {/* Right: photo + floating stickers */}
-          <div style={{ position: 'relative', height: 520 }}>
+          <div className="hero-photo-wrap">
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div style={{
                 width: '88%', height: '88%',
@@ -253,7 +274,7 @@ export default function Home() {
       {/* ══ EXPERIENCE & EDUCATION ═══════════════════════════════════════ */}
       <section id="experience">
         <div className="section-wrap">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 48, gap: 40, flexWrap: 'wrap' }}>
+          <div className="section-hdr" style={{ marginBottom: 48 }}>
             <div className="reveal">
               <div className="eyebrow">{EXPERIENCE_SECTION.eyebrow}</div>
               <h2 className="section-title">{EXPERIENCE_SECTION.heading} <span className="accent">{EXPERIENCE_SECTION.headingAccent}</span>.</h2>
@@ -323,7 +344,7 @@ export default function Home() {
       {/* ══ PROJECTS ═════════════════════════════════════════════════════ */}
       <section id="projects">
         <div className="section-wrap">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 60, gap: 40, flexWrap: 'wrap' }}>
+          <div className="section-hdr" style={{ marginBottom: 60 }}>
             <div className="reveal">
               <div className="eyebrow">{PROJECTS_SECTION.eyebrow}</div>
               <h2 className="section-title">{PROJECTS_SECTION.heading} <span className="accent">{PROJECTS_SECTION.headingAccent}</span>.</h2>
@@ -406,7 +427,7 @@ export default function Home() {
       {/* ══ ACHIEVEMENTS ═════════════════════════════════════════════════ */}
       <section id="achievements">
         <div className="section-wrap">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 60, gap: 40, flexWrap: 'wrap' }}>
+          <div className="section-hdr" style={{ marginBottom: 60 }}>
             <div className="reveal">
               <div className="eyebrow">{ACHIEVEMENTS_SECTION.eyebrow}</div>
               <h2 className="section-title">{ACHIEVEMENTS_SECTION.heading} <span className="accent">{ACHIEVEMENTS_SECTION.headingAccent}</span>.</h2>
@@ -428,7 +449,7 @@ export default function Home() {
           </div>
 
           {/* Tiles */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 20 }} className="reveal">
+          <div className="ach-grid reveal">
             {ACHIEVEMENTS.map((ach, i) => (
               <div key={ach.title} className="ach-tile">
                 <div style={{ ...ACH_YEAR_STYLES[i], borderRight: '2.5px solid var(--ink)', display: 'flex', alignItems: 'flex-end', justifyContent: 'flex-start', padding: '16px 14px', position: 'relative', fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 56, lineHeight: 0.9, letterSpacing: '-0.04em' }}>

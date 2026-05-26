@@ -76,7 +76,7 @@ export const NAV = {
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'CV' },
     { id: 'projects', label: 'Projects' },
-    { id: 'achievements', label: 'Wins' },
+    { id: 'achievements', label: 'Achievement' },
   ] as { id: string; label: string }[],
   cta: { label: 'Contact →', href: '#contact' },
 }
@@ -321,10 +321,10 @@ export const CONTACT = {
   formTitle: '…or send a note 💌',
   formTopics: ['A new project', 'Full-time role', 'Mentorship', 'Just saying hi', 'Something else'],
   channels: [
-    { ic: '@',  label: 'Email',     value: 'naufalrasya21907@gmail.com', href: 'mailto:naufalrasya21907@gmail.com',            bg: 'var(--coral)', color: 'white'       },
-    { ic: 'in', label: 'LinkedIn',  value: '/in/rasyahidayat',           href: 'https://linkedin.com/in/rasyahidayat',          bg: 'var(--sage)',  color: 'white'       },
-    { ic: '⌂',  label: 'GitHub',    value: 'github.com/Rasyyao',         href: 'https://github.com/Rasyyao',                    bg: 'var(--sunny)', color: 'var(--ink)' },
-    { ic: 'IG', label: 'Instagram', value: '@rasyyao',                   href: 'https://instagram.com/rasyyao',                 bg: 'var(--sky)',   color: 'white'       },
+    { ic: '@', label: 'Email', value: 'naufalrasya21907@gmail.com', href: 'mailto:naufalrasya21907@gmail.com', bg: 'var(--coral)', color: 'white' },
+    { ic: 'in', label: 'LinkedIn', value: '/in/rasyahidayat', href: 'https://linkedin.com/in/rasyahidayat', bg: 'var(--sage)', color: 'white' },
+    { ic: '⌂', label: 'GitHub', value: 'github.com/Rasyyao', href: 'https://github.com/Rasyyao', bg: 'var(--sunny)', color: 'var(--ink)' },
+    { ic: 'IG', label: 'Instagram', value: '@rasyyao', href: 'https://instagram.com/rasyyao', bg: 'var(--sky)', color: 'white' },
   ] as ContactChannel[],
 }
 

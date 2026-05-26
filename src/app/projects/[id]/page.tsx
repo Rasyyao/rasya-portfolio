@@ -119,7 +119,7 @@ export default async function ProjectPage({
         </div>
 
         {/* Overview + meta */}
-        <div className="detail-section" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'start' }}>
+        <div className="detail-section detail-overview" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'start' }}>
           <div>
             <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
               <span className="b-label">OVERVIEW</span>
@@ -154,7 +154,7 @@ export default async function ProjectPage({
         </div>
 
         {/* Challenge / Solution */}
-        <div className="detail-section" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
+        <div className="detail-section detail-challenge" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
           <div style={{ padding: '2.5rem', background: '#111', color: '#fff', border: '3px solid #111' }}>
             <span className="b-tag" style={{ marginBottom: '1.25rem', display: 'inline-block' }}>THE CHALLENGE</span>
             <p style={{ fontFamily: W, fontSize: '0.9rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.7 }}>
